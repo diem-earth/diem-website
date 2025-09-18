@@ -251,6 +251,17 @@ footer p {
     font-size: 0.8rem;
 }
 
+.footer-link {
+    color: var(--dim);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--accent-green);
+    text-shadow: 0 0 8px rgba(32, 255, 107, 0.4);
+}
+
 /* Mobile Responsive */
 @media (max-width: 768px) {
     .nav {
