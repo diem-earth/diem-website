@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>diem</title>
+    <meta name="description" content="underground artists collective">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="/assets/logo.svg" alt="diem" class="logo">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="gallery.html">gallery</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="gallery">
+            <div class="container">
+                <div class="gallery-placeholder">
+                    <div class="terminal-line">
+                        <span class="prompt">$</span>
+                        <span id="typewriter-gallery"></span>
+                    </div>
+                    <div class="ascii-grid">
+                        <pre class="grid-layout">
+[ ]  [ ]  [ ]
+
+[ ]  [ ]  [ ]</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>diem.earth</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const typewriterElement = document.getElementById('typewriter-gallery');
+            const caretElement = document.getElementById('caret');
+
+            const text = 'coming soon';
+            let currentIndex = 0;
+
+            // Check for reduced motion preference
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReducedMotion) {
+                typewriterElement.textContent = text;
+                return;
+            }
+
+            function typeWriter() {
+                if (currentIndex < text.length) {
+                    typewriterElement.textContent = text.substring(0, currentIndex + 1);
+                    currentIndex++;
+                    setTimeout(typeWriter, 80);
+                }
+            }
+
+            setTimeout(typeWriter, 300);
+        });
+    </script>
+</body>
+</html>

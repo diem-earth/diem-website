@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>diem</title>
+    <meta name="description" content="underground artists collective">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <div class="nav-brand">
+                <a href="index.html">
+                    <img src="/assets/logo.svg" alt="diem" class="logo">
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="gallery.html">gallery</a></li>
+                <li><a href="contact.html">contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="contact">
+            <div class="container">
+                <div class="contact-info">
+                    <div class="terminal-line">
+                        <span class="prompt">$</span>
+                        <span id="typewriter-mail"></span>
+                    </div>
+                    <div class="terminal-line">
+                        <span class="prompt">$</span>
+                        <span id="typewriter-ig"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>diem.earth</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mailElement = document.getElementById('typewriter-mail');
+            const igElement = document.getElementById('typewriter-ig');
+
+            const mailText = 'mail: contact@diem.earth';
+            const igText = 'instagram: @diem.earth';
+
+            // Check for reduced motion preference
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (prefersReducedMotion) {
+                mailElement.innerHTML = 'mail: <a href="mailto:contact@diem.earth">contact@diem.earth</a>';
+                igElement.innerHTML = 'instagram: <a href="https://instagram.com/diem.earth" target="_blank" rel="noopener">@diem.earth</a>';
+                return;
+            }
+
+            // Calculate typing speeds to end simultaneously
+            const maxLength = Math.max(mailText.length, igText.length);
+            const duration = 2000; // 2 seconds total
+            const mailSpeed = duration / mailText.length;
+            const igSpeed = duration / igText.length;
+
+            let mailIndex = 0;
+            let igIndex = 0;
+
+            function typeMailLine() {
+                if (mailIndex < mailText.length) {
+                    mailElement.textContent = mailText.substring(0, mailIndex + 1);
+                    mailIndex++;
+                    setTimeout(typeMailLine, mailSpeed);
+                } else {
+                    mailElement.innerHTML = 'mail: <a href="mailto:contact@diem.earth">contact@diem.earth</a>';
+                }
+            }
+
+            function typeIgLine() {
+                if (igIndex < igText.length) {
+                    igElement.textContent = igText.substring(0, igIndex + 1);
+                    igIndex++;
+                    setTimeout(typeIgLine, igSpeed);
+                } else {
+                    igElement.innerHTML = 'instagram: <a href="https://instagram.com/diem.earth" target="_blank" rel="noopener">@diem.earth</a>';
+                }
+            }
+
+            setTimeout(() => {
+                typeMailLine();
+                typeIgLine();
+            }, 300);
+        });
+    </script>
+</body>
+</html>
